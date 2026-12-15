@@ -1,0 +1,136 @@
+:root {
+    --border-radious: 14px;
+
+
+    @media (prefers-color-scheme: dark) {
+            --border-radious: 100%;
+    }
+}
+
+
+body {
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #e8e8e8;
+        }
+        .rekenmachine {
+            display: inline-block;
+            width: 300px;
+            background: linear-gradient(#3b4a5a, #26313c);
+            padding: 20px;
+            border-radius: var(--border-radious);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .bovenkant {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .merk {
+            color: #d0d8e0;
+            font-size: 14px;
+            font-weight: bold;
+            font-style:italic;
+        }
+
+        .zonnepaneel {
+            width: 110px;
+            height: 26px;
+            border-radius: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                 #2a1f1a,
+                #2a1f1a 25px,
+                #5a4a40 25px,
+                #5a4a40 27px
+            );
+        }
+       .display {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 8px 12px;
+        margin-bottom: 16px;
+        border: 4px solid #1a2129;
+        border-radius: 6px;
+        background-color: #c5cfb4;
+        box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+        text-align: right;
+        font-family: "Courier New", monospace;
+       }
+         #som {
+            min-height: 24px;
+            font-size: 20px;
+            color: #4a5240;
+         }
+        #scherm {
+            box-sizing: border-box;
+            width: 100%;
+            height: 56px;
+            font-size: 40px;
+            font-family: "Courier New", monospace;
+            text-align: right;
+            padding: 0px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #1a1a1a;
+        }
+    button {
+            font-size: 22px;
+            width: 60px;
+            height: 44px;
+            margin: 5px 4px;
+            border: none;
+            border-radius: 100px;
+            background-color: #1f2730;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #0d1115;
+            vertical-align: middle;
+
+            &:hover {
+                background-color: #2e3946;
+            }
+
+            &:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+    }
+
+        .teken {
+            background-color: #8fa3b8;
+            color: #1a1a1a;
+        } 
+
+        .teken:hover {
+            background-color: #a6b8ca;
+        }
+
+        .wis {
+            background-color: #c0392b;
+        }
+
+        .wis:hover {
+            background-color: #d94b3c;
+        }
+
+        .is {
+            background-color: #d8dde2;
+            color: #1a1a1a;
+        }
+
+        .is:hover {
+            background-color: #eef1f4;
+        }
+
+        #versie {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            color: gray;
+            font-size: 14px;
+    }

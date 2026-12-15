@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TI-30X</title>
+      <style>
+        @import url('./Rekenmachine.css');
+      </style>
+</head>
+<body>
+    <h1>Rekenmachine</h1>
+   
+    <div class="rekenmachine">
+        <div class="bovenkant">
+            <span class="merk">TI-30X</span>
+            <div class="zonnepaneel"></div>
+      
+        </div>
+        <div>
+            <div class="display">
+                <div id="som"></div>
+                 <input type="text" id="scherm" readonly>
+            </div>
+        </div>
+  
+         <div>
+        <button onclick="drukOp('1')">1</button>
+        <button onclick="drukOp('2')">2</button>
+        <button onclick="drukOp('3')">3</button>
+        <button class="teken" onclick="drukOp('+')">+</button>
+     </div>
+        
+     <div>
+        <button onclick="drukOp('4')">4</button>
+        <button onclick="drukOp('5')">5</button>
+        <button onclick="drukOp('6')">6</button>
+         <button class="teken" onclick="drukOp('-')">-</button>
+    </div>
+
+    <div>
+        <button onclick="drukOp('7')">7</button>
+        <button onclick="drukOp('8')">8</button>
+        <button onclick="drukOp('9')">9</button>
+        <button class="teken" onclick="drukOp('/')">÷</button>
+    </div>
+
+    <div>
+        <button class="wis" onclick="wissen()">C</button>
+        <button onclick="drukOp('0')">0</button>
+        <button class="wis" onclick="terug()">⌫</button>
+        <button class="teken" onclick="drukOp('*')">x</button>
+         </div>
+    <div>
+        <button onclick="drukOp('.')">,</button>
+        <button onclick="drukOp('(')">(</button>
+        <button onclick="drukOp(')')">)</button>
+        <button class="is" onclick="bereken()">=</button>
+    </div>
+</div>
+
+<p id="versie">versie 1.8</p>
+
+
+    <script>
+        function drukOp(teken) {
+            document.getElementById("scherm").value += teken;
+    
+        }
+
+        function bereken() {
+            let scherm = document.getElementById("scherm");
+            let som = scherm.value;
+            document.getElementById("som").textContent = som +" =";
+            scherm.value = eval(som);
+        }
+
+        function wissen() {
+            document.getElementById("scherm").value = "";
+            document.getElementById("som").textContent = "";
+        }
+        function terug() {
+            let scherm = document.getElementById("scherm");
+            scherm.value = scherm.value.slice(0,-1);
+        }
+        
+        document.addEventListener("keydown", function (event) {
+            if("0123456789+-*/.()".includes(event.key)) {
+                drukOp(event.key);
+             } else if (event.key == ",") {
+                drukOp(".");
+            } else if (event.key == "Enter" || event.key == "=") {
+                event.preventDefault();
+                bereken();
+            } else if (event.key == "Backspace") {
+                terug();
+            } else if (event.key == "Escape") {
+                wissen();
+            }
+        });
+
+    </script>
+</body>
+</html>
